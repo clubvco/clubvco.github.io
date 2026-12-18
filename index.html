@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Clubv.co</title>
+<meta name="claude:search" content="Catálogo online de uma loja de tênis, roupas e acessórios, em verde-escuro com detalhes dourados. O cliente filtra por categoria e tamanho, vê as fotos de cada produto, monta um carrinho e envia o pedido pelo WhatsApp; há também diferenciais, passo a passo de compra e dúvidas frequentes. Parecido com um catálogo de vitrine ou uma loja virtual simples com checkout por mensagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g:#161616;--g2:#1c1c1c;--cr:#F4F0E7;--au:#C9A66C;--bg:#0b0b0b;--card:#141414;--ink:#F4F0E7;--mut:#a9a69c;--line:#2a2a2a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--au);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:#1B3325!important;border-bottom:1px solid #2a4535}
+.foot{background:#1B3325!important;color:#cfd8cf!important}.foot a{color:var(--cr)}
+.feats div:first-child{background:#1B3325;border-color:#2a4535}
+.steps div:nth-child(2){background:#1B3325;border-color:#2a4535}
+.btn.fill,.add,.vc .ask a,.chip[aria-pressed=true],.steps b,.wa.dark,.cartbtn{background:var(--au)!important;color:#0b0b0b!important;border-color:var(--au)!important}
+.cartbtn span{background:#0b0b0b!important;color:var(--au)!important}
+.hero h1 em{color:var(--au)!important;border-bottom-color:var(--ink)!important}
+.bigv{color:#151515!important}
+.feat{background:#1B3325!important;border:1px solid #2a4535}
+.badge{background:var(--au);color:#0b0b0b}
+.ic.hot{background:#1B3325!important;border-color:#2a4535!important;color:var(--cr)!important}.ic.hot small{color:var(--au)!important}.ic.hot span.sub{color:#cfd8cf!important}.ic.hot .ico{background:var(--cr)!important;color:#1B3325!important}
+.ic .ico{background:#1f1f1f}
+.vit{background:#1B3325!important}.vit .chip:not([aria-pressed=true]){background:#163021;border-color:#2a4535}.vit .vc{background:#132a1e;border-color:#2a4535}.vit .lead,.vit .kick{color:#cfd8cf!important}
+.feats b,.soon{color:var(--au)!important}
+.outline{-webkit-text-stroke-color:rgba(201,166,108,.25)!important}
+.eyebrow{color:var(--mut)}
+.it img,.card .ph,.vc img,.slides,.gal{background:#1a1a1a}
+.add:disabled{opacity:.45}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--g);color:var(--cr);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{font:900 24px/1 Archivo,sans-serif;letter-spacing:.5px;color:var(--cr);text-decoration:none}
+.logo b{color:var(--au);font-weight:900}
+.cartbtn{background:var(--au);color:#1B3325;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600;display:flex;gap:8px;align-items:center}
+.cartbtn span{background:#1B3325;color:var(--cr);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#catalogo">CLUBV<b>.co</b></a>
+    <button class="cartbtn" id="openCart" aria-label="Abrir carrinho">Carrinho <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<style>
+.hero{padding:34px 0 30px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;position:relative}
+.bigv{position:absolute;right:-2%;top:-30px;font:900 clamp(260px,38vw,520px)/1 Archivo,sans-serif;color:light-dark(#e6dfd0,#16291e);letter-spacing:-.06em;pointer-events:none;user-select:none}
+.hero h1{font-size:clamp(44px,8.4vw,104px);font-weight:900;letter-spacing:-.065em;line-height:.92;color:var(--ink)}
+.hero h1 em{font-style:normal;color:light-dark(#a9864a,var(--au));display:inline-block;padding-bottom:8px;border-bottom:7px solid var(--ink)}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:44ch;margin:22px 0 26px}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font-weight:700;text-decoration:none;min-height:48px;font-size:17px}
+.btn.fill{background:var(--g);color:var(--cr)}
+.btn.line{border:2px solid var(--ink);color:var(--ink)}
+.btn svg{width:20px;height:20px}
+.feat{background:var(--g);border-radius:28px;padding:16px 16px 22px;transform:rotate(-3deg);box-shadow:0 24px 50px rgba(20,37,27,.28);max-width:460px;justify-self:center;width:100%;position:relative}
+.feat img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block;background:#fff}
+.badge{display:inline-block;background:var(--cr);color:var(--g);font:800 13px Archivo,sans-serif;border-radius:999px;padding:6px 12px;margin:-18px 0 8px 10px;position:relative}
+.feat h3{color:var(--cr);font-size:clamp(20px,2.4vw,26px);padding:0 10px}
+.feat small{color:var(--au);padding:0 10px;font-size:15px;display:block;margin-top:4px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.feat{max-width:380px;margin-top:10px}}
+.infos{padding:6px 0 36px}
+.infos .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.ic{display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;text-decoration:none;color:var(--ink)}
+.ic.hot{background:var(--g);border-color:var(--g);color:var(--cr)}
+.ic .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--g);color:var(--au)}
+.ic.hot .ico{background:var(--cr);color:var(--g)}
+.ic.ig .ico{background:linear-gradient(135deg,#7b3fe4,#d62976,#f58529);color:#fff}
+.ic svg{width:26px;height:26px}
+.ic small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.ic.hot small{color:var(--au)}
+.ic b{display:block;font:800 19px/1.2 Archivo,sans-serif}
+.ic span.sub{font-size:14px;color:var(--mut)}
+.ic.hot span.sub{color:#d9d3c4}
+.ic .arr{width:40px;height:40px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;opacity:.8}
+.slides{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#fff}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.slides img.on{opacity:1}
+.sctl{display:flex;justify-content:space-between;align-items:center;padding-right:6px}
+.sb{background:none;border:1px solid #3d5a48;color:var(--cr);border-radius:50%;width:44px;height:44px;font-size:22px;margin-left:6px}
+.dots{display:flex;gap:6px;padding:8px 10px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:#3d5a48}
+.dots i.on{background:var(--au);width:22px;border-radius:6px}
+.fab{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:30}
+.fab svg{width:32px;height:32px}
+</style>
+<section class="hero">
+  <div class="bigv" aria-hidden="true">V</div>
+  <div class="wrap">
+    <div>
+      <h1>Os pares que todo mundo procura. <em>A gente tem.</em></h1>
+      <p>Tênis, roupas e acessórios a pronta-entrega. Escolha o seu no estoque e receba em casa com frete Sedex incluso.</p>
+      <div class="hbtns">
+        <a class="btn fill" id="waHero" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Pedir pelo WhatsApp</a>
+        <a class="btn line" href="#catalogo">Ver o estoque →</a>
+      </div>
+    </div>
+    <figure class="feat" style="margin:0" aria-roledescription="carrossel" aria-label="Destaques em estoque">
+      <div class="slides" id="slides"></div>
+      <span class="badge">EM ESTOQUE</span>
+      <h3 id="slideName" aria-live="polite"></h3>
+      <div class="sctl"><small>Pronta entrega</small><span><button class="sb" id="sPrev" aria-label="Destaque anterior">‹</button><button class="sb" id="sNext" aria-label="Próximo destaque">›</button></span></div>
+      <div class="dots" id="dots"></div>
+    </figure>
+  </div>
+</section>
+<section class="infos" aria-label="Contato e entrega">
+  <div class="wrap">
+    <a class="ic" href="#como-comprar"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><small>Envio para todo o Brasil</small><b>Frete Sedex incluso</b><span class="sub">Pix ou cartão</span></span><span class="arr">→</span></a>
+    <a class="ic hot" id="waCard" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span><span><small>Atendimento</small><b>Peça pelo WhatsApp</b><span class="sub">Toque e fale com a gente</span></span><span class="arr">→</span></a>
+    <a target="_blank" rel="noopener" class="ic ig" href="https://instagram.com/clubv_co"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><small>Instagram</small><b>@clubv_co</b><span class="sub">Novidades e chegadas</span></span><span class="arr">→</span></a>
+  </div>
+</section>
+<a class="fab" id="waFab" href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<style>
+.cat{padding:32px 0 48px}
+.cat h2{font-size:clamp(44px,7vw,88px);font-weight:900;letter-spacing:-.06em;line-height:.95}
+.eyebrow{display:flex;align-items:center;gap:10px;font:800 13px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.eyebrow i{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.cathead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:12px 32px;align-items:end;margin-bottom:22px}
+.cathead p{margin:0;color:var(--mut);font-size:17px}
+@media(max-width:760px){.cathead{grid-template-columns:1fr}}
+.chip b{font-weight:600;opacity:.55;margin-left:6px;font-size:14px}
+.sep{width:1px;align-self:stretch;background:var(--line);margin:0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--g);color:var(--cr);border-color:var(--g)}
+.bar input,.bar select{font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px}
+.bar input{flex:1 1 200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:1;background:#fff;border:0;padding:0;display:block;width:100%}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font:600 16px/1.3 Inter,sans-serif}
+.meta{color:var(--mut);font-size:14px}
+.price{font:800 22px/1 Archivo,sans-serif;color:var(--ink);margin-top:auto;padding-top:6px}
+.add{background:var(--g);color:var(--cr);border:0;border-radius:12px;padding:12px;min-height:44px;font-weight:600;margin-top:8px}
+.add:disabled{opacity:.5;cursor:default}
+.empty{color:var(--mut);padding:30px 0}
+</style>
+<section class="cat" id="catalogo">
+  <div class="wrap">
+    <div class="eyebrow"><i></i>Estoque da Clubv · pronta entrega</div>
+    <div class="cathead">
+      <h2>Em estoque agora</h2>
+      <p>Tudo que aparece aqui está com a gente, pronto pra enviar. Quando uma peça é vendida, ela sai do catálogo. <span id="count"></span></p>
+    </div>
+    <div class="bar"><div id="chips" style="display:contents"></div><span class="sep" aria-hidden="true"></span><div id="sizes" style="display:contents"></div></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Nenhum produto com esses filtros.</div>
+  </div>
+</section>
+
+<style>
+.sec{padding:8px 0 48px}
+.sec h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:8px}
+.sec .lead{color:var(--mut);margin:0 0 18px;max-width:60ch}
+.also{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.also span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g);color:var(--au);font:800 18px Archivo,sans-serif;margin-bottom:10px}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mut)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;padding:12px 0;cursor:pointer;min-height:44px}
+.faq p{margin:0 0 14px;color:var(--mut)}
+.wa{display:inline-flex;align-items:center;gap:8px;background:var(--cr);color:var(--g);border-radius:999px;padding:12px 20px;font-weight:600;text-decoration:none;min-height:44px}
+.wa.dark{background:var(--g);color:var(--cr)}
+</style>
+<style>
+.vit{padding:40px 0 52px;background:light-dark(#fbf9f4,#132419)}
+.kick{display:flex;align-items:center;gap:12px;font:800 13px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.kick::before{content:"";width:28px;height:2px;background:var(--au)}
+.vit h2{font-size:clamp(40px,6.5vw,80px);font-weight:900;letter-spacing:-.06em;line-height:.95}
+.vit .lead{margin:18px 0 22px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;margin-top:22px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.vc img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#fff}
+.vc .bd{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vc h3{font:600 16px/1.3 Inter,sans-serif}
+.vc .ask{margin-top:auto;padding-top:10px}
+.vc .ask a{display:flex;font-size:15px;white-space:nowrap;justify-content:center;align-items:center;gap:8px;background:var(--g);color:var(--cr);border-radius:12px;padding:12px;min-height:44px;font-weight:600;text-decoration:none}
+.vc .ask svg{width:18px;height:18px}
+.soon{font-size:13px;font-weight:600;color:light-dark(#8a6a33,var(--au))}
+</style>
+<section class="vit" id="tambem">
+  <div class="wrap">
+    <div class="kick">Vitrine</div>
+    <h2>Também trabalhamos com</h2>
+    <p class="lead">Tênis, camisetas, moletons, jaquetas e calças que passam pela Clubv. Pergunte a disponibilidade e o seu tamanho pelo WhatsApp.</p>
+    <div class="bar" id="vchips"></div>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+<style>
+.loja{padding:56px 0;position:relative;overflow:hidden}
+.loja .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;position:relative}
+.loja h2{font-size:clamp(40px,6vw,76px);font-weight:900;letter-spacing:-.06em;line-height:.95;margin-bottom:22px}
+.loja p{color:var(--mut);font-size:17px;max-width:54ch;margin:0 0 16px}
+.outline{position:absolute;right:-40px;top:-60px;font:900 clamp(300px,40vw,560px)/1 Archivo,sans-serif;color:transparent;-webkit-text-stroke:2px light-dark(rgba(201,166,108,.45),rgba(201,166,108,.25));pointer-events:none;user-select:none}
+.feats{display:grid;gap:14px;position:relative}
+.feats div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px}
+.feats b{font:900 17px Archivo,sans-serif;color:light-dark(#a9864a,var(--au));grid-row:span 2;padding-top:2px}
+.feats h3{font:700 20px/1.2 Archivo,sans-serif}
+.feats span{color:var(--mut)}
+@media(max-width:760px){.loja .wrap{grid-template-columns:1fr}}
+</style>
+<section class="loja" id="a-loja">
+  <div class="outline" aria-hidden="true">CV</div>
+  <div class="wrap">
+    <div>
+      <div class="kick">A loja</div>
+      <h2>Os pares certos. Sem enrolação, sem espera.</h2>
+      <p>A Clubv.co é uma loja online de tênis, roupas e acessórios de marca, masculinos e femininos. A gente seleciona os modelos mais procurados e deixa tudo pronto pra enviar, direto pra sua casa.</p>
+      <p>O atendimento é pelo WhatsApp: você tira as dúvidas, confirma o tamanho e fecha o pedido com a gente, sem robô no meio. Novidades e chegadas no Instagram <a target="_blank" rel="noopener" href="https://instagram.com/clubv_co" style="color:inherit">@clubv_co</a>.</p>
+    </div>
+    <div class="feats">
+      <div><b>01</b><h3>Pronta entrega</h3><span>O que está no estoque do site está com a gente.</span></div>
+      <div><b>02</b><h3>Frete Sedex incluso</h3><span>Envio para todo o Brasil, sem custo extra no valor.</span></div>
+      <div><b>03</b><h3>Atendimento no WhatsApp</h3><span>Tamanho conferido e pedido fechado na conversa.</span></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="como-comprar">
+  <div class="wrap">
+    <h2>Como comprar</h2>
+    <p class="lead">Simples, direto e com atendimento de gente de verdade.</p>
+    <div class="steps">
+      <div><b>1</b><h3>Escolha</h3><p>Navegue pelo catálogo, filtre pelo seu tamanho e adicione ao carrinho.</p></div>
+      <div><b>2</b><h3>Chame no WhatsApp</h3><p>Envie o pedido pelo carrinho. A mensagem já vai com os produtos e o total.</p></div>
+      <div><b>3</b><h3>Receba em casa</h3><p>Pagamento no Pix ou cartão e envio por Sedex, com frete já incluso.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec faq" id="duvidas">
+  <div class="wrap">
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>Como faço o pedido?</summary><p>Adicione os produtos ao carrinho e toque em "Enviar pedido pelo WhatsApp". A gente confirma a disponibilidade e combina o pagamento na conversa.</p></details>
+    <details><summary>Quais as formas de pagamento?</summary><p>Pix ou cartão.</p></details>
+    <details><summary>O frete é cobrado à parte?</summary><p>Não. O frete Sedex já está incluso no valor de cada produto, para todo o Brasil.</p></details>
+    <details><summary>Os produtos estão disponíveis na hora?</summary><p>Sim, tudo o que aparece no catálogo como "Pronta entrega" está com a gente. Itens vendidos aparecem como esgotados.</p></details>
+  </div>
+</section>
+
+<style>
+.band{background:var(--g);color:var(--cr);padding:44px 0}
+.band .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.band h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:10px}
+.band p{color:#d9d3c4;margin:0 0 16px;max-width:52ch}
+.foot{padding:64px 0 28px;color:#cfd8cf;font-size:17px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:32px}
+.flogo{font:900 clamp(44px,5vw,64px)/.95 Archivo,sans-serif;letter-spacing:-.04em;color:var(--cr)}
+.flogo b{color:var(--au);font-weight:900}
+.flogo small{display:block;font:700 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--au);margin-top:12px}
+.foot h4{font:800 13px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--au);margin:6px 0 12px}
+.foot p{margin:0;line-height:1.9}
+.foot a{color:var(--cr);text-decoration:none}.foot a:hover{text-decoration:underline}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(244,240,231,.15);margin-top:44px;padding-top:22px;font-size:15px;color:#a9b5ab}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.flogo{grid-column:1/-1}}
+</style>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div class="flogo">CLUBV<b>.co</b><small>Tênis · Roupas · Acessórios</small></div>
+    <div><h4>Contato</h4><p><a href="#" id="waFoot">WhatsApp (34) 99211-5337</a><br><a target="_blank" rel="noopener" href="https://instagram.com/clubv_co">Instagram @clubv_co</a></p></div>
+    <div><h4>Envio</h4><p>Para todo o Brasil<br>Frete Sedex incluso<br>Pix ou cartão</p></div>
+    <div><h4>Links</h4><p><a target="_blank" rel="noopener" href="https://linktr.ee/ClubV.co">linktr.ee/ClubV.co</a><br><a href="#catalogo">Ver o estoque</a></p></div>
+  </div>
+  <div class="wrap fbot"><span>© 2026 Clubv.co</span><span>Pronta entrega · Brasil</span></div>
+</footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(5,12,8,.55);z-index:40;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px}
+.x{background:none;border:0;color:var(--ink);font-size:26px;min-width:44px;min-height:44px}
+.items{flex:1;overflow:auto;padding:8px 18px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#fff}
+.it .rm{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px}
+.tot{padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.row{display:flex;justify-content:space-between}
+.row.big{font:800 22px Archivo,sans-serif}
+.send{background:#1f8f4e;color:#fff;border:0;border-radius:12px;padding:14px;min-height:48px;font-weight:600;font-size:16px;text-align:center;text-decoration:none;display:block}
+.send[aria-disabled=true]{opacity:.5;pointer-events:none}
+.note{font-size:13px;color:var(--mut)}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+  <div class="dh"><h2>Seu carrinho</h2><button class="x" id="closeCart" aria-label="Fechar carrinho">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="tot">
+    <div class="row"><span>Subtotal</span><span id="sub">R$ 0,00</span></div>
+    <div class="row"><span>Frete Sedex</span><span>Incluso</span></div>
+    <div class="row big"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <a class="send" id="send" href="#" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
+    <div class="note">O pedido abre no WhatsApp com os itens já escritos. Pagamento e envio são combinados na conversa.</div>
+  </div>
+</aside>
+
+<style>
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.box{background:var(--bg);border-radius:18px;max-width:900px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff;border-radius:18px 0 0 18px}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start}
+.gnav{display:flex;gap:8px;justify-content:center;padding:10px}
+.gnav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-width:44px;min-height:44px}
+.info{padding:22px;display:flex;flex-direction:column;gap:10px;position:relative}
+.info h3{font:800 26px/1.1 Archivo,sans-serif;padding-right:40px}
+.info .x{position:absolute;top:8px;right:8px}
+@media(max-width:720px){.box{grid-template-columns:1fr}.gal{border-radius:18px 18px 0 0}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
+  <div class="box">
+    <div><div class="gal" id="gal"></div><div class="gnav"><button id="prev" aria-label="Foto anterior">‹</button><button id="next" aria-label="Próxima foto">›</button></div></div>
+    <div class="info" id="info"></div>
+  </div>
+</div>
+
+<script>
+{
+// ===== PRODUTOS: edite esta lista para adicionar, tirar ou mudar produtos =====
+const WHATS = '5534992115337';
+const PRODUCTS = [
+  {
+    id: 'nb9060-lilas-37',
+    nome: 'New Balance 9060 Cinza Lilás, Creme e Rosa',
+    marca: 'New Balance',
+    categoria: 'Tênis',
+    tamanho: '37',
+    preco: 219,
+    fotos: ['img/nb9060-1.jpg','img/nb9060-2.jpg','img/nb9060-3.jpg','img/nb9060-4.jpg','img/nb9060-5.jpg'],
+    descricao: 'Produto novo, nunca usado. Tamanho 37 BR / 39 EU / 6.5 US / 5.5 UK. Camurça cinza-lilás, mesh creme, "N" azul com contorno rosa e solado creme com detalhes em rosa.',
+    disponivel: true
+  }
+];
+// ==========================================================================
+
+const STOCK = PRODUCTS.filter(p => p.disponivel);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const wa = txt => `https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
+
+let cat = 'Tudo', sz = '';
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('clubv-cart') || '[]').filter(id => PRODUCTS.some(p => p.id === id && p.disponivel)); } catch (e) { cart = []; }
+const save = () => { try { localStorage.setItem('clubv-cart', JSON.stringify(cart)); } catch (e) {} };
+
+const catCount = STOCK.reduce((m,p) => (m[p.categoria]=(m[p.categoria]||0)+1, m), {});
+$('chips').innerHTML = [['Tudo',STOCK.length],...Object.entries(catCount)].map(([c,n]) => `<button class="chip" data-c="${esc(c)}">${esc(c)}<b>${n}</b></button>`).join('');
+const sizes = [...new Set(STOCK.map(p => p.tamanho))].sort((a,b) => parseFloat(a)-parseFloat(b) || a.localeCompare(b));
+$('sizes').innerHTML = `<button class="chip" data-s="">Todos os tamanhos</button>` + sizes.map(x => `<button class="chip" data-s="${esc(x)}">Tam. ${esc(x)}</button>`).join('');
+
+function render() {
+  const list = STOCK.filter(p => (cat==='Tudo' || p.categoria===cat) && (!sz || p.tamanho===sz));
+  $('count').textContent = list.length===1 ? '1 peça disponível.' : list.length + ' peças disponíveis.';
+  $('empty').hidden = list.length > 0;
+  $('grid').innerHTML = list.map(p => {
+    const inCart = cart.includes(p.id);
+    return `<article class="card">
+      <button class="ph" data-open="${esc(p.id)}" aria-label="Ver fotos de ${esc(p.nome)}"><img src="${esc(p.fotos[0])}" alt="${esc(p.nome)}" loading="lazy"></button>
+      <div class="bd">
+        <h3>${esc(p.nome)}</h3>
+        <div class="meta">${esc(p.marca)} · Tam. ${esc(p.tamanho)} · ${p.disponivel ? 'Pronta entrega' : 'Esgotado'}</div>
+        <div class="price">${brl(p.preco)}</div>
+        <button class="add" data-add="${esc(p.id)}" ${!p.disponivel||inCart ? 'disabled' : ''}>${inCart ? 'No carrinho' : p.disponivel ? 'Adicionar ao carrinho' : 'Esgotado'}</button>
+      </div></article>`;
+  }).join('');
+  document.querySelectorAll('#chips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.c===cat));
+  document.querySelectorAll('#sizes .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.s===sz));
+}
+
+function renderCart() {
+  const its = cart.map(id => PRODUCTS.find(p => p.id===id));
+  $('cartCount').textContent = its.length;
+  $('items').innerHTML = its.length ? its.map(p => `<div class="it"><img src="${esc(p.fotos[0])}" alt=""><div><strong>${esc(p.nome)}</strong><div class="meta">Tam. ${esc(p.tamanho)} · ${brl(p.preco)}</div></div><button class="rm" data-rm="${esc(p.id)}">Remover</button></div>`).join('') : '<p class="meta" style="padding:20px 0">Seu carrinho está vazio.</p>';
+  const sum = its.reduce((s,p) => s + p.preco, 0);
+  $('sub').textContent = brl(sum); $('total').textContent = brl(sum);
+  const msg = 'Olá, Clubv! Quero fazer este pedido:\n\n' + its.map(p => `• ${p.nome} — Tam. ${p.tamanho} — ${brl(p.preco)}`).join('\n') + `\n\nTotal: ${brl(sum)} (frete Sedex incluso)`;
+  $('send').href = its.length ? wa(msg) : '#';
+  $('send').setAttribute('aria-disabled', its.length ? 'false' : 'true');
+  render();
+}
+
+const toggleCart = on => { $('drawer').classList.toggle('on', on); $('scrim').classList.toggle('on', on); };
+let cur = null;
+function openProduct(id) {
+  cur = PRODUCTS.find(p => p.id===id);
+  $('gal').innerHTML = cur.fotos.map((f,i) => `<img src="${esc(f)}" alt="${esc(cur.nome)} — foto ${i+1}">`).join('');
+  $('gal').scrollLeft = 0;
+  const inCart = cart.includes(cur.id);
+  $('info').innerHTML = `<button class="x" id="closeModal" aria-label="Fechar">×</button>
+    <div class="meta">${esc(cur.marca)} · ${esc(cur.categoria)}</div>
+    <h3>${esc(cur.nome)}</h3>
+    <div class="meta">Tamanho ${esc(cur.tamanho)} · ${cur.disponivel ? 'Disponível à pronta entrega' : 'Esgotado'}</div>
+    <div class="price">${brl(cur.preco)}</div>
+    <div class="meta">No Pix ou cartão · frete Sedex já incluso</div>
+    <p style="margin:6px 0">${esc(cur.descricao)}</p>
+    <button class="add" data-add="${esc(cur.id)}" ${!cur.disponivel||inCart ? 'disabled' : ''}>${inCart ? 'No carrinho' : 'Adicionar ao carrinho'}</button>
+    <a class="send" target="_blank" rel="noopener" href="${wa('Olá, Clubv! Tenho interesse no ' + cur.nome + ' tam. ' + cur.tamanho + ' (' + brl(cur.preco) + ').')}">Perguntar no WhatsApp</a>`;
+  $('modal').classList.add('on');
+}
+const step = d => { const g = $('gal'); g.scrollTo({left: g.scrollLeft + d*g.clientWidth, behavior:'smooth'}); };
+
+document.addEventListener('click', e => {
+  const ext = e.target.closest('a[href^="http"]');
+  if (ext) { ext.target = '_blank'; ext.rel = 'noopener'; }
+  const t = e.target.closest('button,a,.scrim,.modal');
+  if (!t) return;
+  if (t.dataset.c) { cat = t.dataset.c; render(); }
+  else if (t.dataset.s !== undefined) { sz = t.dataset.s; render(); }
+  else if (t.dataset.add) { if (!cart.includes(t.dataset.add)) cart.push(t.dataset.add); save(); renderCart(); if ($('modal').classList.contains('on')) openProduct(t.dataset.add); }
+  else if (t.dataset.rm) { cart = cart.filter(i => i!==t.dataset.rm); save(); renderCart(); }
+  else if (t.dataset.open) openProduct(t.dataset.open);
+  else if (t.id==='openCart') toggleCart(true);
+  else if (t.id==='closeCart' || t.id==='scrim') toggleCart(false);
+  else if (t.id==='closeModal' || (t.id==='modal' && e.target===t)) $('modal').classList.remove('on');
+  else if (t.id==='prev') step(-1);
+  else if (t.id==='next') step(1);
+  else if (t.id==='send' && t.getAttribute('aria-disabled')==='true') e.preventDefault();
+});
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') { $('modal').classList.remove('on'); toggleCart(false); }
+  if ($('modal').classList.contains('on') && e.key==='ArrowRight') step(1);
+  if ($('modal').classList.contains('on') && e.key==='ArrowLeft') step(-1);
+});
+$('waHero').href = $('waCard').href = $('waFab').href = $('waFoot').href = wa('Olá, Clubv! Vim pelo catálogo e quero atendimento.');
+
+addEventListener('claude:export', e => e.detail.setRows('#grid', PRODUCTS.map(p => ({Produto:p.nome, Marca:p.marca, Categoria:p.categoria, Tamanho:p.tamanho, Preço:brl(p.preco), Situação:p.disponivel?'Pronta entrega':'Esgotado'}))));
+
+
+const SLIDES = [
+  {img:'img/capa-golden-goose.jpg', nome:'Golden Goose Super-Star azul-marinho'},
+  {img:'img/capa-ballstar.jpg', nome:'Golden Goose Ball Star cinza e branco'},
+  {img:'img/capa-superstar.jpg', nome:'Golden Goose Super-Star preto'},
+  {img:'img/capa-chypre.jpg', nome:'Sandália Hermès Chypre branca'},
+  {img:'img/capa-camiseta-lv.jpg', nome:'Camiseta Louis Vuitton preta'}
+];
+let si = 0, timer = null;
+$('slides').innerHTML = SLIDES.map((x,i) => `<img src="${esc(x.img)}" alt="${esc(x.nome)}" ${i?'loading="lazy"':''}>`).join('');
+$('dots').innerHTML = SLIDES.map(() => '<i></i>').join('');
+function show(i) {
+  si = (i + SLIDES.length) % SLIDES.length;
+  document.querySelectorAll('#slides img').forEach((im,k) => im.classList.toggle('on', k===si));
+  document.querySelectorAll('#dots i').forEach((d,k) => d.classList.toggle('on', k===si));
+  $('slideName').textContent = SLIDES[si].nome;
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(si+1), 3500); };
+$('sPrev').addEventListener('click', () => { show(si-1); play(); });
+$('sNext').addEventListener('click', () => { show(si+1); play(); });
+show(0); play();
+
+// ===== VITRINE: produtos sob consulta (pedido pelo WhatsApp) =====
+const VITRINE = [
+  {nome:'Golden Goose Super-Star azul-marinho', categoria:'Tênis', foto:'img/capa-golden-goose.jpg'},
+  {nome:'Golden Goose Ball Star cinza e branco', categoria:'Tênis', foto:'img/capa-ballstar.jpg'},
+  {nome:'Golden Goose Super-Star preto', categoria:'Tênis', foto:'img/capa-superstar.jpg'},
+  {nome:'Sandália Hermès Chypre branca', categoria:'Sandálias', foto:'img/capa-chypre.jpg'},
+  {nome:'Camiseta Louis Vuitton preta', categoria:'Camisetas', foto:'img/capa-camiseta-lv.jpg'}
+];
+let vcat = 'Tudo';
+const WAICON = document.querySelector('#waFab svg').outerHTML;
+const vcats = ['Tudo', ...new Set(VITRINE.map(v => v.categoria))];
+function renderVit() {
+  $('vchips').innerHTML = vcats.map(c => `<button class="chip" data-v="${esc(c)}" aria-pressed="${c===vcat}">${esc(c)}</button>`).join('');
+  $('vgrid').innerHTML = VITRINE.filter(v => vcat==='Tudo' || v.categoria===vcat).map(v => `<article class="vc">
+    <img src="${esc(v.foto)}" alt="${esc(v.nome)}" loading="lazy">
+    <div class="bd"><span class="soon">Sob consulta · ${esc(v.categoria)}</span><h3>${esc(v.nome)}</h3>
+    <div class="ask"><a target="_blank" rel="noopener" href="${wa('Olá, Clubv! Quero consultar a disponibilidade do ' + v.nome + '. Meu tamanho é: ')}">${WAICON}Consultar disponibilidade</a></div></div></article>`).join('');
+}
+$('vchips').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { vcat = b.dataset.v; renderVit(); } });
+renderVit();
+renderCart();
+}
+</script>
+</body>
+</html>
