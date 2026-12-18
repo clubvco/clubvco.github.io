@@ -350,7 +350,7 @@ const PRODUCTS = [
     categoria: 'Tênis',
     tamanho: '37',
     preco: 219,
-    fotos: ['img/nb9060-1.jpg','img/nb9060-2.jpg','img/nb9060-3.jpg','img/nb9060-4.jpg','img/nb9060-5.jpg'],
+    fotos: ['nb9060-1.jpg','nb9060-2.jpg','nb9060-3.jpg','nb9060-4.jpg','nb9060-5.jpg'],
     descricao: 'Produto novo, nunca usado. Tamanho 37 BR / 39 EU / 6.5 US / 5.5 UK. Camurça cinza-lilás, mesh creme, "N" azul com contorno rosa e solado creme com detalhes em rosa.',
     disponivel: true
   }
@@ -452,11 +452,11 @@ addEventListener('claude:export', e => e.detail.setRows('#grid', PRODUCTS.map(p 
 
 
 const SLIDES = [
-  {img:'img/capa-golden-goose.jpg', nome:'Golden Goose Super-Star azul-marinho'},
-  {img:'img/capa-ballstar.jpg', nome:'Golden Goose Ball Star cinza e branco'},
-  {img:'img/capa-superstar.jpg', nome:'Golden Goose Super-Star preto'},
-  {img:'img/capa-chypre.jpg', nome:'Sandália Hermès Chypre branca'},
-  {img:'img/capa-camiseta-lv.jpg', nome:'Camiseta Louis Vuitton preta'}
+  {img:'capa-golden-goose.jpg', nome:'Golden Goose Super-Star azul-marinho'},
+  {img:'capa-ballstar.jpg', nome:'Golden Goose Ball Star cinza e branco'},
+  {img:'capa-superstar.jpg', nome:'Golden Goose Super-Star preto'},
+  {img:'capa-chypre.jpg', nome:'Sandália Hermès Chypre branca'},
+  {img:'capa-camiseta-lv.jpg', nome:'Camiseta Louis Vuitton preta'}
 ];
 let si = 0, timer = null;
 $('slides').innerHTML = SLIDES.map((x,i) => `<img src="${esc(x.img)}" alt="${esc(x.nome)}" ${i?'loading="lazy"':''}>`).join('');
@@ -475,11 +475,11 @@ show(0); play();
 
 // ===== VITRINE: produtos sob consulta (pedido pelo WhatsApp) =====
 const VITRINE = [
-  {nome:'Golden Goose Super-Star azul-marinho', categoria:'Tênis', foto:'img/capa-golden-goose.jpg'},
-  {nome:'Golden Goose Ball Star cinza e branco', categoria:'Tênis', foto:'img/capa-ballstar.jpg'},
-  {nome:'Golden Goose Super-Star preto', categoria:'Tênis', foto:'img/capa-superstar.jpg'},
-  {nome:'Sandália Hermès Chypre branca', categoria:'Sandálias', foto:'img/capa-chypre.jpg'},
-  {nome:'Camiseta Louis Vuitton preta', categoria:'Camisetas', foto:'img/capa-camiseta-lv.jpg'}
+  {nome:'Golden Goose Super-Star azul-marinho', categoria:'Tênis', foto:'capa-golden-goose.jpg'},
+  {nome:'Golden Goose Ball Star cinza e branco', categoria:'Tênis', foto:'capa-ballstar.jpg'},
+  {nome:'Golden Goose Super-Star preto', categoria:'Tênis', foto:'capa-superstar.jpg'},
+  {nome:'Sandália Hermès Chypre branca', categoria:'Sandálias', foto:'capa-chypre.jpg'},
+  {nome:'Camiseta Louis Vuitton preta', categoria:'Camisetas', foto:'capa-camiseta-lv.jpg'}
 ];
 let vcat = 'Tudo';
 const WAICON = document.querySelector('#waFab svg').outerHTML;
