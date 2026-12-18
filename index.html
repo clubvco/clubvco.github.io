@@ -22,8 +22,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .foot{background:#1B3325!important;color:#cfd8cf!important}.foot a{color:var(--cr)}
 .feats div:first-child{background:#1B3325;border-color:#2a4535}
 .steps div:nth-child(2){background:#1B3325;border-color:#2a4535}
-.btn.fill,.add,.vc .ask a,.chip[aria-pressed=true],.steps b,.wa.dark,.cartbtn{background:var(--au)!important;color:#0b0b0b!important;border-color:var(--au)!important}
-.cartbtn span{background:#0b0b0b!important;color:var(--au)!important}
+.btn.fill,.add,.vc .ask a,.chip[aria-pressed=true],.steps b,.wa.dark{background:var(--au)!important;color:#0b0b0b!important;border-color:var(--au)!important}
+
 .hero h1 em{color:var(--au)!important;border-bottom-color:var(--ink)!important}
 .bigv{color:#151515!important}
 .feat{background:#1B3325!important;border:1px solid #2a4535}
@@ -42,16 +42,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <style>
 .top{background:var(--g);color:var(--cr);position:sticky;top:0;z-index:20}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.logo{font:900 24px/1 Archivo,sans-serif;letter-spacing:.5px;color:var(--cr);text-decoration:none}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{font:900 26px/1 Archivo,sans-serif;letter-spacing:.3px;color:var(--cr);text-decoration:none;flex:none}
 .logo b{color:var(--au);font-weight:900}
-.cartbtn{background:var(--au);color:#1B3325;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600;display:flex;gap:8px;align-items:center}
-.cartbtn span{background:#1B3325;color:var(--cr);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.nav{display:flex;gap:30px;margin-left:auto}
+.nav a{color:var(--cr);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0;opacity:.9}
+.nav a:hover{opacity:1;color:var(--au)}
+.hact{display:flex;align-items:center;gap:10px;flex:none}
+.cartbtn{background:transparent;color:var(--cr);border:1.5px solid rgba(244,240,231,.35);border-radius:999px;padding:0 14px;min-height:46px;font-weight:600;display:flex;gap:6px;align-items:center}
+.cartbtn svg{width:20px;height:20px}
+.cartbtn span{background:var(--au);color:#1B3325;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.hwa{display:flex;align-items:center;gap:10px;background:var(--au);color:#0b0b0b;border-radius:999px;padding:0 22px;min-height:48px;font-weight:700;text-decoration:none}
+.hwa svg{width:20px;height:20px}.hwa em{font-style:normal}
+@media(max-width:980px){.nav{display:none}}
+@media(max-width:520px){.hwa em{display:none}.hwa{padding:0 13px}.logo{font-size:22px}}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#catalogo">CLUBV<b>.co</b></a>
-    <button class="cartbtn" id="openCart" aria-label="Abrir carrinho">Carrinho <span id="cartCount">0</span></button>
+    <a class="logo" href="#">CLUBV<b>.co</b></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#catalogo">Estoque</a><a href="#tambem">Vitrine</a><a href="#a-loja">A loja</a><a href="#como-comprar">Como comprar</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="hact">
+      <button class="cartbtn" id="openCart" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cartCount">0</span></button>
+      <a class="hwa" id="waHead" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><em>Pedir pelo WhatsApp</em></a>
+    </div>
   </div>
 </header>
 
@@ -446,7 +461,7 @@ document.addEventListener('keydown', e => {
   if ($('modal').classList.contains('on') && e.key==='ArrowRight') step(1);
   if ($('modal').classList.contains('on') && e.key==='ArrowLeft') step(-1);
 });
-$('waHero').href = $('waCard').href = $('waFab').href = $('waFoot').href = wa('Olá, Clubv! Vim pelo catálogo e quero atendimento.');
+$('waHead').href = $('waHero').href = $('waCard').href = $('waFab').href = $('waFoot').href = wa('Olá, Clubv! Vim pelo catálogo e quero atendimento.');
 
 addEventListener('claude:export', e => e.detail.setRows('#grid', PRODUCTS.map(p => ({Produto:p.nome, Marca:p.marca, Categoria:p.categoria, Tamanho:p.tamanho, Preço:brl(p.preco), Situação:p.disponivel?'Pronta entrega':'Esgotado'}))));
 
