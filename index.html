@@ -159,7 +159,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .bar input{flex:1 1 200px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card .ph{aspect-ratio:1;background:#fff;border:0;padding:0;display:block;width:100%}
+.card .ph{aspect-ratio:1;background:#fff;border:0;padding:0;display:block;width:100%;position:relative}
+.tag{position:absolute;top:12px;left:12px;background:var(--cr);color:#1B3325;font:800 12px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .card .bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font:600 16px/1.3 Inter,sans-serif}
@@ -364,9 +365,20 @@ const PRODUCTS = [
     marca: 'New Balance',
     categoria: 'Tênis',
     tamanho: '37',
-    preco: 219,
+    preco: 159.90,
     fotos: ['nb9060-1.jpg','nb9060-2.jpg','nb9060-3.jpg','nb9060-4.jpg','nb9060-5.jpg'],
     descricao: 'Produto novo, nunca usado. Tamanho 37 BR / 39 EU / 6.5 US / 5.5 UK. Camurça cinza-lilás, mesh creme, "N" azul com contorno rosa e solado creme com detalhes em rosa.',
+    disponivel: true
+  },
+  {
+    id: 'nb9060-bege-34',
+    nome: 'New Balance 9060 Bege e Marrom',
+    marca: 'New Balance',
+    categoria: 'Tênis',
+    tamanho: '34',
+    preco: 259.90,
+    fotos: ['nb9060-bege-1.jpg'],
+    descricao: 'Tamanho 34 BR. Camurça e mesh em tons de bege e marrom, "N" marrom com contorno creme e solado chunky em tons terrosos.',
     disponivel: true
   }
 ];
@@ -395,7 +407,7 @@ function render() {
   $('grid').innerHTML = list.map(p => {
     const inCart = cart.includes(p.id);
     return `<article class="card">
-      <button class="ph" data-open="${esc(p.id)}" aria-label="Ver fotos de ${esc(p.nome)}"><img src="${esc(p.fotos[0])}" alt="${esc(p.nome)}" loading="lazy"></button>
+      <button class="ph" data-open="${esc(p.id)}" aria-label="Ver fotos de ${esc(p.nome)}">${p.disponivel ? '<span class="tag">Na loja</span>' : ''}<img src="${esc(p.fotos[0])}" alt="${esc(p.nome)}" loading="lazy"></button>
       <div class="bd">
         <h3>${esc(p.nome)}</h3>
         <div class="meta">${esc(p.marca)} · Tam. ${esc(p.tamanho)} · ${p.disponivel ? 'Pronta entrega' : 'Esgotado'}</div>
